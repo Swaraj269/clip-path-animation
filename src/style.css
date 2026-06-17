@@ -1,0 +1,68 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    overflow-x:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#efede7;
+}
+.spacer{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:4rem;
+}
+
+.reveal-section{
+    position:relative;
+    height:100vh;
+    overflow:hidden;
+    background:#8570AB;
+}
+/* CONTENT */
+.inner-content{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+.logos{
+    position:absolute;
+    top:50px;
+    width:90%;
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    font-weight:500;
+}
+.inner-content h1{
+    text-align:center;
+    font-size:clamp(60px, 10vw, 120px);
+    line-height:.9;
+    font-weight:900;
+    color:#8570AB;
+}
+
+/*
+  TWO CIRCLE "WINDOWS"
+  Each is a full-size cream layer, but clipped down to a single
+  circle so only a small porthole of it is visible at rest.
+  140vmax comfortably exceeds the screen diagonal at any
+  aspect ratio, so growing to that radius always fully covers
+  the section.
+*/
+.reveal-circle{
+    background:#efede7;
+    z-index:1;
+}
+.reveal-circle.top{
+    clip-path: circle(0vmax at 50% 0%);
+}
+.reveal-circle.bottom{
+    clip-path: circle(0vmax at 50% 100%);
+}
